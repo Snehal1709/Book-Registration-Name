@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .add-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .add-section h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-add {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-add:active {
+            transform: translateY(-1px);
+        }
+
+        .stats-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        .stats-section h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .books-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .books-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .books-header h2 {
+            color: #667eea;
+            font-size: 2rem;
+        }
+
+        .search-box {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            width: 300px;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid #667eea;
+        }
+
+        .book-card::before {
+            content: '📚';
+            font-size: 5rem;
+            position: absolute;
+            right: -15px;
+            bottom: -15px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .book-id {
+            background: #667eea;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .book-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .book-author {
+            color: #718096;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .book-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 2px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .book-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #667eea;
+        }
+
+        .btn-delete {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-delete:hover {
+            background: #c53030;
+            transform: scale(1.05);
+        }
+
+        .message {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .message.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border-left: 4px solid #38a169;
+            display: block;
+        }
+
+        .message.error {
+            background: #fed7d7;
+            color: #742a2a;
+            border-left: 4px solid #e53e3e;
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            color: #667eea;
+        }
+
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            color: #a0aec0;
+            font-size: 1.3rem;
+        }
+
+        .empty-state::before {
+            content: '📚';
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .books-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Book Management System</h1>
+            <p>Organize, Track, and Manage Your Library</p>
+        </header>
+
+        <div class="main-grid">
+            <section class="add-section">
+                <h2>➕ Add New Book</h2>
+                <form id="bookForm">
+                    <div class="form-group">
+                        <label for="title">📖 Book Title</label>
+                        <input type="text" id="title" placeholder="Enter book title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="author">✍️ Author</label>
+                        <input type="text" id="author" placeholder="Enter author name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="price">💰 Price ($)</label>
+                        <input type="number" id="price" step="0.01" min="0.01" placeholder="0.00" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-add">Add Book</button>
+                </form>
+                <div id="message" class="message"></div>
+            </section>
+
+            <section class="stats-section">
+                <h2>📊 Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalBooks">0</div>
+                        <div class="stat-label">Total Books</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalValue">$0</div>
+                        <div class="stat-label">Total Value</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avgPrice">$0</div>
+                        <div class="stat-label">Avg Price</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="books-section">
+            <div class="books-header">
+                <h2>📚 Book Collection</h2>
+                <input type="text" id="searchBox" class="search-box" placeholder="🔍 Search books...">
+            </div>
+            
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading your books...</p>
+            </div>
+            
+            <div id="booksList" class="books-grid"></div>
+            
+            <div id="emptyState" class="empty-state" style="display: none;">
+                No books in your collection yet. Add your first book above!
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let booksData = [];
+
+        const bookForm = document.getElementById('bookForm');
+        const booksList = document.getElementById('booksList');
+        const loading = document.getElementById('loading');
+        const emptyState = document.getElementById('emptyState');
+        const messageDiv = document.getElementById('message');
+        const searchBox = document.getElementById('searchBox');
+        const totalBooksEl = document.getElementById('totalBooks');
+        const totalValueEl = document.getElementById('totalValue');
+        const avgPriceEl = document.getElementById('avgPrice');
+
+        function initializeData() {
+            const stored = localStorage.getItem('booksData');
+            if (stored) {
+                booksData = JSON.parse(stored);
+            } else {
+                booksData = [
+                    { book_id: 1, title: 'To Kill a Mockingbird', author: 'Harper Lee', price: 15.99 },
+                    { book_id: 2, title: '1984', author: 'George Orwell', price: 14.50 },
+                    { book_id: 3, title: 'Pride and Prejudice', author: 'Jane Austen', price: 12.99 },
+                    { book_id: 4, title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', price: 13.50 },
+                    { book_id: 5, title: 'The Catcher in the Rye', author: 'J.D. Salinger', price: 16.00 }
+                ];
+                saveData();
+            }
+            displayBooks(booksData);
+            updateStats();
+        }
+
+        function saveData() {
+            localStorage.setItem('booksData', JSON.stringify(booksData));
+        }
+
+        bookForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('title').value.trim();
+            const author = document.getElementById('author').value.trim();
+            const price = parseFloat(document.getElementById('price').value);
+            
+            if (!title || !author || price <= 0) {
+                showMessage('Please fill all fields correctly', 'error');
+                return;
+            }
+            
+            const newBook = {
+                book_id: Date.now(),
+                title: title,
+                author: author,
+                price: price
+            };
+            
+            booksData.unshift(newBook);
+            saveData();
+            displayBooks(booksData);
+            updateStats();
+            bookForm.reset();
+            showMessage('Book added successfully! 🎉', 'success');
+        });
+
+        searchBox.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = booksData.filter(book => 
+                book.title.toLowerCase().includes(searchTerm) ||
+                book.author.toLowerCase().includes(searchTerm)
+            );
+            displayBooks(filtered);
+        });
+
+        function displayBooks(books) {
+            if (books.length === 0) {
+                booksList.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            booksList.innerHTML = books.map(book => `
+                <div class="book-card">
+                    <span class="book-id">#${book.book_id}</span>
+                    <h3 class="book-title">${escapeHtml(book.title)}</h3>
+                    <p class="book-author">by ${escapeHtml(book.author)}</p>
+                    <div class="book-footer">
+                        <span class="book-price">$${book.price.toFixed(2)}</span>
+                        <button class="btn-delete" onclick="deleteBook(${book.book_id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteBook(bookId) {
+            if (!confirm('Are you sure you want to delete this book?')) {
+                return;
+            }
+            
+            booksData = booksData.filter(book => book.book_id !== bookId);
+            saveData();
+            displayBooks(booksData);
+            updateStats();
+            showMessage('Book deleted successfully!', 'success');
+        }
+
+        function updateStats() {
+            const total = booksData.length;
+            const totalVal = booksData.reduce((sum, book) => sum + book.price, 0);
+            const avg = total > 0 ? totalVal / total : 0;
+            
+            totalBooksEl.textContent = total;
+            totalValueEl.textContent = `$${totalVal.toFixed(2)}`;
+            avgPriceEl.textContent = `$${avg.toFixed(2)}`;
+        }
+
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 4000);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        initializeData();
+    </script>
+</body>
+</html>
